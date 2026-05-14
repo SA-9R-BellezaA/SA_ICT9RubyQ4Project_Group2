@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster High Academy — Virtual Notebook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Josefin+Sans:wght@300;400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+    body{
+    margin:0;
+    padding:0;
+
+    font-family:'Josefin Sans', sans-serif;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)
+    ),
+
+    url('bgg.webp');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    color:#ffd6de;
+}
+
+
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#0d0d0d;
+
+    padding:8px 25px;
+
+    border-bottom:2px solid #b76e79;
+
+    box-shadow:0 0 12px rgba(183,110,121,0.6);
+}
+
+
+.nav-left{
+    display:flex;
+    align-items:center;
+}
+
+
+.logo{
+    height:55px;
+    width:auto;
+
+    object-fit:contain;
+
+    filter:drop-shadow(0 0 6px #b76e79);
+}
+
+
+.nav-links{
+    list-style:none;
+
+    display:flex;
+
+    gap:20px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+
+    color:#ffd6de;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    transition:0.3s;
+}
+
+
+.nav-links li a:hover{
+    background:#b76e79;
+    color:black;
+
+    box-shadow:0 0 10px #b76e79;
+}
+
+
+.logout{
+    border:1px solid #b76e79;
+}
+ .app{
+    background:rgba(10,10,10,0.92);
+
+    border-radius:18px;
+
+    border:2px solid #b76e79;
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    min-height:660px;
+
+    width:95%;
+    max-width:1400px;
+
+    margin:30px auto;
+
+    box-shadow:0 0 25px rgba(183,110,121,0.35);
+}
+  .topbar{background:#0d0d0d;border-bottom:2px solid #b76e79;padding:8px 18px;display:flex;align-items:center;gap:12px;}
+  .topbar-title{font-family:'Cinzel Decorative',serif;color:#ffd6de;font-size:11px;letter-spacing:1px;flex:1;}
+  .avatar-sm{width:30px;height:30px;border-radius:50%;background:#2a0e14;border:1.5px solid #b76e79;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#ffd6de;flex-shrink:0;}
+  .layout{display:flex;flex:1;min-height:0;}
+  .sidebar{
+    width:220px;
+
+    background:#0a0a0a;
+
+    border-right:2px solid #b76e79;
+
+    padding:12px 10px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:3px;
+
+    overflow-y:auto;
+}
+  .nav-section{font-size:8px;letter-spacing:2px;color:#5a3a40;padding:8px 8px 3px;font-family:'Cinzel Decorative',serif;}
+  .nav-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;cursor:pointer;color:#c4939c;font-size:11px;transition:0.2s;border:1px solid transparent;line-height:1.3;}
+  .nav-item:hover{background:#1a0e10;border-color:#b76e7940;color:#ffd6de;}
+  .nav-item.active{background:#1e0e12;border-color:#b76e79;color:#ffd6de;}
+  .nav-item i{font-size:13px;color:#b76e79;flex-shrink:0;}
+  .nav-sub{font-size:9px;color:#5a3a40;margin-top:1px;font-style:italic;line-height:1.2;}
+  .main{flex:1;overflow-y:auto;display:flex;gap:0;min-width:0;}
+  .feed-col{flex:1;padding:14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid #1e0e12;min-width:0;}
+  .aside-col{width:200px;padding:12px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
+  .banner{background:#1a0e12;border:1px solid #b76e7960;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+  .banner-subject{font-family:'Cinzel Decorative',serif;color:#ffd6de;font-size:12px;letter-spacing:0.5px;}
+  .banner-sub{color:#7a4a52;font-size:10px;margin-top:3px;}
+  .section-label{font-size:8px;letter-spacing:2px;color:#b76e79;font-family:'Cinzel Decorative',serif;padding:0 2px 5px;border-bottom:1px solid #1e0e12;margin-bottom:2px;}
+  .post-card{
+    background:#151515;
+
+    border:1px solid #b76e7940;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    transition:0.3s;
+}
+
+.post-card:hover{
+    transform:translateY(-2px);
+
+    border-color:#b76e79;
+
+    box-shadow:0 0 12px rgba(183,110,121,0.3);
+}
+
+footer{
+
+    bottom:0;
+
+    width:100%;
+
+    text-align:center;
+
+    background:#0d0d0d;
+
+    color:#ffd6de;
+
+    padding:10px;
+
+    font-size:12px;
+
+    border-top:1px solid #b76e79;
+}
+
+  .post-card.pinned{border-color:#b76e79;}
+  .post-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .post-name{font-size:12px;font-weight:600;color:#ffd6de;}
+  .post-time{font-size:10px;color:#5a3a40;margin-top:1px;}
+  .pin-badge{background:#2a1218;border:1px solid #b76e7960;color:#b76e79;border-radius:20px;font-size:9px;padding:2px 7px;}
+  .post-body{color:#c4939c;font-size:12px;line-height:1.7;font-family:'IM Fell English',serif;}
+  .post-body b{color:#ffd6de;font-family:'Josefin Sans',sans-serif;font-size:11px;font-weight:600;font-style:normal;}
+  .hw-card{background:#140c0e;border:1px solid #b76e7940;border-radius:8px;padding:10px;display:flex;gap:8px;align-items:flex-start;cursor:pointer;transition:0.2s;}
+  .hw-card:hover{border-color:#b76e79;background:#1a0e12;}
+  .hw-check{width:16px;height:16px;border-radius:4px;border:1.5px solid #b76e79;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:0.2s;}
+  .hw-check.done{background:#b76e79;}
+  .hw-title{font-size:11px;color:#ffd6de;font-weight:600;line-height:1.4;}
+  .hw-title.done-text{text-decoration:line-through;color:#5a3a40;}
+  .hw-sub{font-size:10px;color:#b76e79;margin-top:2px;font-style:italic;}
+  .hw-due{font-size:10px;color:#7a4a52;margin-top:1px;}
+  .hw-due.urgent{color:#ff9aab;}
+  .aside-card{background:#111;border:1px solid #2a1a1d;border-radius:10px;padding:11px;}
+  .aside-title{font-family:'Cinzel Decorative',serif;color:#ffd6de;font-size:10px;letter-spacing:0.5px;margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+  .aside-title i{color:#b76e79;font-size:13px;}
+  .cal-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #1e0e12;}
+  .cal-item:last-child{border-bottom:none;}
+  .cal-date{width:30px;height:30px;background:#1e0e12;border:1px solid #b76e7940;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+  .cal-day{font-size:13px;font-weight:600;color:#ffd6de;line-height:1;}
+  .cal-mon{font-size:7px;color:#b76e79;letter-spacing:1px;}
+  .cal-ev{font-size:10px;color:#c4939c;line-height:1.4;}
+  .cal-ev b{color:#ffd6de;}
+  .stat-row{display:flex;gap:5px;}
+  .stat-pill{flex:1;background:#1a0e12;border:1px solid #b76e7930;border-radius:6px;padding:5px 6px;text-align:center;}
+  .stat-num{font-size:15px;font-weight:600;color:#ffd6de;font-family:'Cinzel Decorative',serif;}
+  .stat-lbl{font-size:8px;color:#7a4a52;letter-spacing:0.5px;margin-top:1px;}
+  .add-hw-row{display:flex;gap:5px;margin-top:8px;}
+  .add-hw-row input{flex:1;background:#1a0e12;border:1px solid #2a1a1d;border-radius:6px;color:#ffd6de;font-size:10px;padding:5px 8px;outline:none;font-family:'Josefin Sans',sans-serif;}
+  .add-hw-row input::placeholder{color:#4a2a30;}
+  .add-hw-row input:focus{border-color:#b76e79;}
+  .add-hw-btn{background:#b76e79;border:none;border-radius:6px;color:#0d0d0d;font-size:16px;width:26px;cursor:pointer;font-weight:700;transition:0.2s;}
+  .add-hw-btn:hover{background:#ffd6de;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left">
+        <img src="monsterhigh.png" alt="Logo" class="logo">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="notebooks.html">Notebook</a></li>
+        <li><a href="tasks.html">Tasks</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="index.html" class="logout">Log Out</a></li>
+    </ul>
+
+</nav>
+
+<div class="app">
+  <div class="topbar">
+    <span style="color:#b76e79;font-size:15px;">✦</span>
+    <span class="topbar-title">Monster High Academy — 4th Quarter</span>
+    <i class="ti ti-bell" style="color:#b76e79;font-size:15px;" aria-hidden="true"></i>
+    <div class="avatar-sm">♡</div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="nav-section">Classes</div>
+      <div class="nav-item active" onclick="setActive(this,'science')">
+        <i class="ti ti-flask" aria-hidden="true"></i>
+        <div><div>Enchanting Science</div><div class="nav-sub">Mr. Hackington</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'math')">
+        <i class="ti ti-math-symbols" aria-hidden="true"></i>
+        <div><div>Rune Mathematics</div><div class="nav-sub">Lou Zarr</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'english')">
+        <i class="ti ti-book" aria-hidden="true"></i>
+        <div><div>Grimm &amp; Fay Literature</div><div class="nav-sub">Sylphia Flapper</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'ss')">
+        <i class="ti ti-crown" aria-hidden="true"></i>
+        <div><div>Royal History</div><div class="nav-sub">Mr. Rotter</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'ma')">
+        <i class="ti ti-palette" aria-hidden="true"></i>
+        <div><div>Dramatique Fashione</div><div class="nav-sub">Mr. Komos</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'ict')">
+        <i class="ti ti-wand" aria-hidden="true"></i>
+        <div><div>Arcane Programming</div><div class="nav-sub">Mr. Mummy</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'ve')">
+        <i class="ti ti-diamond" aria-hidden="true"></i>
+        <div><div>Royale Etiquette</div><div class="nav-sub">Mr. D'eath</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'pe')">
+        <i class="ti ti-run" aria-hidden="true"></i>
+        <div><div>Kreeperific Sports</div><div class="nav-sub">Coach Igor</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'lop')">
+        <i class="ti ti-scale" aria-hidden="true"></i>
+        <div><div>Crown &amp; Citizen Law</div><div class="nav-sub">Irene Maiden</div></div>
+      </div>
+      <div class="nav-item" onclick="setActive(this,'tle')">
+        <i class="ti ti-tools-kitchen-2" aria-hidden="true"></i>
+        <div><div>Royale Banquet &amp; Baking</div><div class="nav-sub">Mrs. Kindergrubber</div></div>
+      </div>
+      <div class="nav-section" style="margin-top:6px;">Navigate</div>
+      <div class="nav-item" onclick="setActive(this,'hw')">
+        <i class="ti ti-checklist" aria-hidden="true"></i>Homework
+      </div>
+      <div class="nav-item" onclick="setActive(this,'cal')">
+        <i class="ti ti-calendar" aria-hidden="true"></i>Calendar
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="feed-col">
+        <div class="banner">
+          <div style="flex:1;">
+            <div class="banner-subject" id="banner-title">Enchanting Science Class!</div>
+            <div class="banner-sub" id="banner-sub">Alchemy Chemistry · Mystical Forces · Cryptid &amp; Fayvironment · Cosmic Evernight Astronomy</div>
+          </div>
+          <div style="font-size:28px;opacity:0.55;">☠</div>
+        </div>
+
+        <div class="section-label">Classfeed</div>
+
+        <div class="post-card pinned">
+          <div class="post-header">
+            <div class="avatar-sm" id="pinned-avatar">MH</div>
+            <div style="flex:1;">
+              <div class="post-name" id="pinned-name">Mr. Hackington</div>
+              <div class="post-time">5 hrs ago · pinned</div>
+            </div>
+            <span class="pin-badge">📌 pinned</span>
+          </div>
+          <div class="post-body" id="pinned-body">
+            <b>4th Quarter Exam — Enchanting Science</b><br>
+            May 14 (Thursday), 9:30 to 11:00 AM<br><br>
+            Review your Alchemy Chemistry formulas, Mystical Forces equations, and Cryptid Species classifications. All the best, young monsters!
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-header">
+            <div class="avatar-sm" id="post2-avatar">MH</div>
+            <div style="flex:1;">
+              <div class="post-name" id="post2-name">Mr. Hackington</div>
+              <div class="post-time">2 days ago</div>
+            </div>
+          </div>
+          <div class="post-body" id="post2-body">
+            <b>Reminder: Lab report submission</b><br>
+            Upload your Alchemy Chemistry lab report to Class Files before Friday. Label it with your full name and section.
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-header">
+            <div class="avatar-sm" style="background:#1a1a2e;border-color:#7f77dd;color:#afa9ec;">KC</div>
+            <div style="flex:1;">
+              <div class="post-name" style="color:#afa9ec;">Katrina Cruz</div>
+              <div class="post-time">3 days ago · classmate</div>
+            </div>
+          </div>
+          <div class="post-body">Does anyone have notes on the Cryptid species taxonomy? I mixed up Fayvironment and regular Bio terms 😭</div>
+        </div>
+      </div>
+
+      <div class="aside-col">
+        <div class="aside-card">
+          <div class="aside-title"><i class="ti ti-checklist" aria-hidden="true"></i>Homework</div>
+          <div id="hw-list"></div>
+          <div class="add-hw-row">
+            <input id="hw-input" placeholder="Add task..." onkeydown="if(event.key==='Enter')addHw()">
+            <button class="add-hw-btn" onclick="addHw()" aria-label="Add">+</button>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <div class="aside-title"><i class="ti ti-calendar-event" aria-hidden="true"></i>Upcoming</div>
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-day">14</div><div class="cal-mon">MAY</div></div>
+            <div class="cal-ev"><b>4Q Exam</b><br>9:30 – 11:00 AM</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-day">16</div><div class="cal-mon">MAY</div></div>
+            <div class="cal-ev"><b>Project upload</b><br>Due by 11:59 PM</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-day">20</div><div class="cal-mon">MAY</div></div>
+            <div class="cal-ev"><b>Card of results</b><br>Grade release</div>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <div class="aside-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Progress</div>
+          <div class="stat-row">
+            <div class="stat-pill"><div class="stat-num" id="done-c">0</div><div class="stat-lbl">done</div></div>
+            <div class="stat-pill"><div class="stat-num" id="pend-c">0</div><div class="stat-lbl">pending</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  
+  const subjects = {
+    science: {
+      title: 'Enchanting Science Class!',
+      sub: 'Alchemy Chemistry · Mystical Forces · Cryptid & Fayvironment · Cosmic Evernight Astronomy',
+      teacher: 'Mr. Hackington',
+      initials: 'MH',
+      pinned: '4th Quarter Exam — Enchanting Science',
+      post2title: 'Reminder: Lab report submission',
+      post2: 'Upload your Alchemy Chemistry lab report to Class Files before Friday. Label it with your full name and section.',
+      emoji: '⚗️'
+    },
+    math: {
+      title: 'Rune Mathematics Class!',
+      sub: 'Arcane arithmetic & mystical calculations',
+      teacher: 'Lou Zarr',
+      initials: 'LZ',
+      pinned: '4th Quarter Exam — Rune Mathematics',
+      post2title: 'Practice problems',
+      post2: 'Complete rune equation practice problems on p.88–92 of your grimoire workbook before exam day.',
+      emoji: '🔮'
+    },
+    english: {
+      title: 'Grimm & Fay Literature Class!',
+      sub: 'English & Filipino — Stories from the dark enchanted world',
+      teacher: 'Sylphia Flapper',
+      initials: 'SF',
+      pinned: '4th Quarter Exam — Grimm & Fay Literature',
+      post2title: 'Reminder: Annotated copy',
+      post2: 'Bring your annotated copy of the chosen Fay tale for the final discussion. Highlights and notes required.',
+      emoji: '📖'
+    },
+    ss: {
+      title: 'Royal History Class!',
+      sub: 'Social Studies — Chronicles of the Monster kingdoms',
+      teacher: 'Mr. Rotter',
+      initials: 'MR',
+      pinned: '4th Quarter Exam — Royal History',
+      post2title: 'Study guide released',
+      post2: 'Review Chapters 7–9: Rise of the Monster Monarchies. Focus on the dark age timelines and key rulers.',
+      emoji: '👑'
+    },
+    ma: {
+      title: 'Dramatique Fashione Class!',
+      sub: 'Music & Arts — Haute couture meets dark magic',
+      teacher: 'Mr. Komos',
+      initials: 'MK',
+      pinned: '4th Quarter Exam — Dramatique Fashione',
+      post2title: 'Sketchbook submission',
+      post2: 'Submit your fashion sketchbook by Friday. Include at least 3 Monster High-inspired designs with color swatches.',
+      emoji: '🎨'
+    },
+    ict: {
+      title: 'Arcane Programming Class!',
+      sub: 'ICT — Coding spells & digital sorcery',
+      teacher: 'Mr. Mummy',
+      initials: 'MM',
+      pinned: '4th Quarter Exam — Arcane Programming',
+      post2title: 'Project upload reminder',
+      post2: 'Finalize your HTML/CSS project and upload all files zipped to Class Files before the deadline.',
+      emoji: '💻'
+    },
+    ve: {
+      title: 'Royale Etiquette Class!',
+      sub: 'Values Education — The code of the Monster court',
+      teacher: "Mr. D'eath",
+      initials: 'MD',
+      pinned: '4th Quarter Exam — Royale Etiquette',
+      post2title: 'Reflection essay',
+      post2: 'Reflection essay on "Honesty in the Monster court" is due next week. Minimum 300 words.',
+      emoji: '💎'
+    },
+    pe: {
+      title: 'Kreeperific & Spooktaculate Sports Class!',
+      sub: 'Physical Education — Monster athletics & dark games',
+      teacher: 'Coach Igor',
+      initials: 'CI',
+      pinned: '4th Quarter Exam — Kreeperific Sports',
+      post2title: 'PE uniform reminder',
+      post2: 'Bring your PE uniform and be ready for the fitness evaluation on exam day. Warm-up starts at 9:00 AM sharp.',
+      emoji: '🦇'
+    },
+    lop: {
+      title: 'Crown & Citizen Law Class!',
+      sub: 'LOP — Rights & duties in the monster realm',
+      teacher: 'Irene Maiden',
+      initials: 'IM',
+      pinned: '4th Quarter Exam — Crown & Citizen Law',
+      post2title: 'Review materials',
+      post2: 'Review the Monster Realm Constitution articles we covered in Q3. Focus on citizen rights and royal decrees.',
+      emoji: '⚖️'
+    },
+    tle: {
+      title: 'Royale Banquet & Baking Arts Class!',
+      sub: 'TLE — Dark cuisine & enchanted pastry arts',
+      teacher: 'Mrs. Kindergrubber',
+      initials: 'MK',
+      pinned: '4th Quarter Exam — Royale Banquet & Baking',
+      post2title: 'Practical exam prep',
+      post2: 'Practical exam: bring your apron and 2 mystery ingredients for the Royale Bake-Off. Cauldrons provided.',
+      emoji: '🍰'
+    }
+  };
+
+  
+  let hw = [
+    { id: 1, title: 'Review Alchemy formulas',       sub: 'Enchanting Science',   done: false, due: 'May 13 — urgent' },
+    { id: 2, title: 'Rune equation practice p.88',   sub: 'Rune Mathematics',     done: false, due: 'May 13 — urgent' },
+    { id: 3, title: 'Finish HTML/CSS project',       sub: 'Arcane Programming',   done: true,  due: 'May 12'         },
+    { id: 4, title: 'Fashion sketchbook (3 designs)',sub: 'Dramatique Fashione',  done: false, due: 'May 16'         },
+  ];
+  let nextId = 5;
+
+  
+  function renderHw() {
+    const container = document.getElementById('hw-list');
+    if (!container) return;
+    container.innerHTML = '';
+
+    hw.forEach(h => {
+      const card = document.createElement('div');
+      card.className = 'hw-card';
+      card.onclick = () => toggleHw(h.id);
+      card.innerHTML = `
+        <div class="hw-check ${h.done ? 'done' : ''}">
+          ${h.done ? '<i class="ti ti-check" style="font-size:10px;color:#0d0d0d;"></i>' : ''}
+        </div>
+        <div style="flex:1;">
+          <div class="hw-title ${h.done ? 'done-text' : ''}">${h.title}</div>
+          <div class="hw-sub">${h.sub}</div>
+          <div class="hw-due ${!h.done && h.due.includes('urgent') ? 'urgent' : ''}">${h.due}</div>
+        </div>`;
+      container.appendChild(card);
+    });
+
+    updateStats();
+  }
+
+ 
+  function toggleHw(id) {
+    const item = hw.find(x => x.id === id);
+    if (item) item.done = !item.done;
+    renderHw();
+  }
+
+  
+  function addHw() {
+    const input = document.getElementById('hw-input');
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+    hw.unshift({ id: nextId++, title: val, sub: 'Personal task', done: false, due: 'No due date' });
+    input.value = '';
+    renderHw();
+  }
+
+  
+  function updateStats() {
+    const done = hw.filter(h => h.done).length;
+    const doneEl    = document.getElementById('done-c');
+    const pendingEl = document.getElementById('pend-c');
+    if (doneEl)    doneEl.textContent    = done;
+    if (pendingEl) pendingEl.textContent = hw.length - done;
+  }
+
+
+  function setActive(el, key) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+
+    const s = subjects[key];
+    if (!s) return;
+
+    document.getElementById('banner-title').textContent  = s.title;
+    document.getElementById('banner-sub').textContent    = s.sub;
+    document.getElementById('pinned-name').textContent   = s.teacher;
+    document.getElementById('pinned-avatar').textContent = s.initials;
+    document.getElementById('post2-name').textContent    = s.teacher;
+    document.getElementById('post2-avatar').textContent  = s.initials;
+
+    document.getElementById('pinned-body').innerHTML =
+      `<b>${s.pinned}</b><br>May 14 (Thursday), 9:30 to 11:00 AM<br><br>${s.emoji} ${s.post2}`;
+
+    document.getElementById('post2-body').innerHTML =
+      `<b>${s.post2title}</b><br>${s.post2}`;
+  }
+
+
+  renderHw();
+</script>
+
+<footer class="footer">
+    Monster Ever High © 2026 
+</footer>
+
+</body>
+</html>
